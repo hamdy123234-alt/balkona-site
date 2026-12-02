@@ -56,13 +56,32 @@
   .price { background:var(--brand); border-radius:22px; padding:22px; text-align:center; }
   .price b { display:block; font-size:34px; line-height:1.2; }
 
+  .offer { background:var(--card); border:2px solid var(--brand); border-radius:30px; padding:30px 28px;
+           display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:center; }
+  .offer .badge { width:96px; height:96px; border-radius:50%; background:var(--peach); color:var(--brand);
+                  display:flex; align-items:center; justify-content:center; font-size:46px; }
+  .offer h2 { color:var(--brand-dark); }
+  .offer ul { margin:8px 0 0; padding-inline-start:20px; }
+  .spots { display:inline-block; margin-top:12px; background:var(--brand); color:#fff; font-weight:800;
+           padding:6px 16px; border-radius:999px; }
+  .spots[hidden] { display:none; }
+  .faq details { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 20px; margin-bottom:10px; }
+  .faq summary { cursor:pointer; font-weight:800; font-size:17px; padding:12px 0; list-style:none; display:flex;
+                 justify-content:space-between; align-items:center; gap:12px; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; color:var(--brand); font-size:24px; line-height:1; }
+  .faq details[open] summary::after { content:"−"; }
+  .faq details p { margin:0 0 14px; color:var(--muted); }
+
   footer { padding:48px 0 40px; color:var(--muted); font-size:14px; text-align:center; }
   footer a { color:var(--brand-dark); font-weight:700; text-decoration:none; margin:0 8px; }
 
   @media (max-width: 820px) {
     .hero { grid-template-columns:1fr; text-align:center; padding-top:8px; }
     .hero h1 { font-size:34px; }
-    .grid3, .shops { grid-template-columns:1fr; }
+    .grid3, .shops, .offer { grid-template-columns:1fr; text-align:center; }
+    .offer .badge { margin:0 auto; }
+    .offer ul { text-align:start; }
     nav .links { display:none; }
     .soon { display:block; margin:10px 0 0; }
   }
@@ -73,7 +92,7 @@
   <div class="wrap">
     <nav>
       <a class="brand" href="#"><img src="img/logo.svg" alt=""> بلكونة</a>
-      <div class="links"><a href="#how">إزاي بتشتغل</a><a href="#shops">لأصحاب المحلات</a><a href="privacy.html">الخصوصية</a></div>
+      <div class="links"><a href="#how">إزاي بتشتغل</a><a href="#shops">لأصحاب المحلات</a><a href="#faq">أسئلة</a><a href="privacy.html">الخصوصية</a></div>
     </nav>
     <div class="hero">
       <div>
@@ -119,8 +138,48 @@
           <li>رسايل الزباين بتوصلك كإشعار على موبايلك.</li>
         </ul>
       </div>
-      <div class="price"><b>شهر مجاني</b>لحد 20 منتج · وبعدها باقات تبدأ من 99 جنيه في الشهر</div>
+      <div class="price"><b>شهرين مجاني</b>لأول 50 محل · لحد 20 منتج · وبعدها باقات تبدأ من 99 جنيه في الشهر</div>
     </div>
+  </section>
+
+  <section id="offer">
+    <div class="offer">
+      <div class="badge" aria-hidden="true">★</div>
+      <div>
+        <h2>عرض الإطلاق: أول 50 محل</h2>
+        <p class="lead" style="margin-bottom:0">أول 50 محل يفتحوا على بلكونة بياخدوا:</p>
+        <ul>
+          <li><b>شهرين مجاني</b> بدل شهر، لحد 20 منتج.</li>
+          <li>علامة <b>«محل مؤسس»</b> على صفحة محلك على طول، تبيّن للزباين إنك من أول المحلات اللي وثقت في بلكونة.</li>
+        </ul>
+        <span class="spots" id="spots" hidden></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>أسئلة أصحاب المحلات</h2>
+    <p class="lead">لو عندك سؤال تاني، كلّمنا.</p>
+    <details>
+      <summary>لو محدش اشترى، أعمل إيه؟</summary>
+      <p>بلكونة مش بتاخد عمولة على البيع، وفي الفترة المجانية مش بتدفع أي حاجة. جرّب براحتك، ولو ما كمّلتش مش هتدفع، ومنتجاتك هتفضل ظاهرة للزباين. كل اللي هيقف إنك مش هتقدر تضيف منتجات جديدة.</p>
+    </details>
+    <details>
+      <summary>أدفع إزاي؟</summary>
+      <p>بفودافون كاش أو إنستاباي، من جوه الأبلكيشن: تختار الباقة، تحوّل المبلغ، وتبعت صورة التحويل. وبعد ما نراجع التحويل الباقة بتتفعّل، ويوصلك إشعار.</p>
+    </details>
+    <details>
+      <summary>أقدر ألغي؟</summary>
+      <p>أيوه. مفيش عقد ولا تجديد تلقائي: بتدفع الباقة شهر بشهر أو سنة، ولو ما جدّدتش بتقف لوحدها. وتقدر تمسح محلك وحسابك كله من الأبلكيشن في أي وقت.</p>
+    </details>
+    <details>
+      <summary>محتاج أعرف تكنولوجيا؟</summary>
+      <p>لو بتعرف تبعت صورة على واتساب، يبقى تعرف تستخدم بلكونة: تصوّر المنتج، تكتب اسمه وسعره، وخلاص، يظهر للزباين على طول. كل حاجة بالعربي.</p>
+    </details>
+    <details>
+      <summary>مين بيشوف رقمي؟</summary>
+      <p>رقم واتساب المحل بيظهر للزباين عشان يكلّموك عليه، زي الرقم اللي على يافطة المحل بالظبط. حسابك وإيميلك مش بيظهروا لحد، ومش بنبيع بياناتك لأي حد. <a href="privacy.html">سياسة الخصوصية</a></p>
+    </details>
   </section>
 </main>
 
@@ -131,5 +190,18 @@
       </div>
   <p>© 2026 بلكونة · طنطا، مصر</p>
 </footer>
+<script>
+  // Founder places left, live from Balkona (hidden if it can't load).
+  fetch('https://zferexfpuudndatyowgd.supabase.co/rest/v1/rpc/founder_spots_left', {
+    method: 'POST',
+    headers: { 'apikey': 'sb_publishable_sV-4GNUPy5n5Qu0k8fFbjg_uzOUN2Cx', 'Content-Type': 'application/json' },
+    body: '{}'
+  }).then(r => r.ok ? r.json() : null).then(n => {
+    if (typeof n !== 'number') return;
+    const el = document.getElementById('spots');
+    el.textContent = n > 0 ? 'فاضل ' + n + ' مكان من 50' : 'الأماكن الـ50 خلصت';
+    el.hidden = false;
+  }).catch(() => {});
+</script>
 </body>
 </html>
