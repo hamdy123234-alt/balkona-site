@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بلكونة · محلات طنطا على موبايلك</title>
+<meta name="description" content="افتح المنتج في تطبيق بلكونة واطلبه من المحل مباشرة.">
+<meta property="og:title" content="بلكونة · محلات طنطا على موبايلك">
+<meta property="og:description" content="افتح المنتج في بلكونة واطلبه من المحل مباشرة.">
+<meta property="og:image" content="https://hamdy123234-alt.github.io/balkona-site/img/product-page.jpg">
+<style>
+  :root { --primary:#F4511E; --ink:#1A1A1A; --muted:#6B6B6B; --peach:#FFF1EA; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Cairo,system-ui,sans-serif; background:#FFFAF7; color:var(--ink);
+         min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .card { max-width:420px; width:100%; background:#fff; border-radius:28px; padding:32px 24px;
+          box-shadow:0 10px 40px rgba(244,81,30,.12); text-align:center; }
+  .logo { width:84px; height:84px; display:block; margin:0 auto 16px; }
+  h1 { font-size:24px; margin:0 0 8px; }
+  p { color:var(--muted); line-height:1.8; margin:0 0 24px; }
+  a.btn { display:block; padding:16px; border-radius:18px; font-weight:800; font-size:17px; text-decoration:none; margin-bottom:12px; }
+  .primary { background:var(--primary); color:#fff; }
+  .ghost { background:var(--peach); color:#B23A12; }
+  small { color:var(--muted); display:block; margin-top:12px; line-height:1.7; }
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="img/logo.svg" alt="بلكونة">
+  <h1 id="title">المنتج ده على بلكونة</h1>
+  <p id="lead">افتحه في التطبيق عشان تشوف الصور والمقاسات وتطلبه من المحل مباشرة.</p>
+  <a class="btn primary" id="open" href="#">افتح في بلكونة</a>
+  <a class="btn ghost" href="https://github.com/hamdy123234-alt/balkona-site/releases/latest/download/balkona.apk">حمّل بلكونة (أندرويد)</a>
+  <small>بلكونة: محلات طنطا على موبايلك. اطلب، أو كلّم المحل شات أو واتساب.</small>
+</main>
+<script>
+  // ?product=<id> or ?store=<id> → balkona://open/product/<id> (the app's own route).
+  var q = new URLSearchParams(location.search);
+  var id = q.get('product') || q.get('store');
+  var kind = q.get('product') ? 'product' : (q.get('store') ? 'store' : null);
+  var ok = id && /^[0-9a-f-]{36}$/i.test(id);
+  if (kind === 'store') {
+    document.getElementById('title').textContent = 'المحل ده على بلكونة';
+    document.getElementById('lead').textContent = 'افتحه في التطبيق عشان تشوف منتجاته ومكانه ومواعيده.';
+  }
+  var apk = 'https://github.com/hamdy123234-alt/balkona-site/releases/latest/download/balkona.apk';
+  var open = document.getElementById('open');
+  if (ok) {
+    var path = 'open/' + kind + '/' + id;
+    open.href = /android/i.test(navigator.userAgent)
+      ? 'intent://' + path + '#Intent;scheme=balkona;package=com.balkona.app;S.browser_fallback_url=' + encodeURIComponent(apk) + ';end'
+      : 'balkona://' + path;
+  } else {
+    open.href = apk;
+  }
+</script>
+</body>
+</html>
