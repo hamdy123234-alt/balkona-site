@@ -2,57 +2,207 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بلكونة · محلات طنطا على موبايلك</title>
-<meta name="description" content="افتح المنتج في تطبيق بلكونة واطلبه من المحل مباشرة.">
-<meta property="og:title" content="بلكونة · محلات طنطا على موبايلك">
-<meta property="og:description" content="افتح المنتج في بلكونة واطلبه من المحل مباشرة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بلكونة · محلات جنبك على موبايلك</title>
+<meta name="description" content="اتفرّج على منتجات المحل وأسعاره، واطلب منه من تطبيق بلكونة.">
+<meta property="og:title" content="المحل ده على بلكونة 🛍️">
+<meta property="og:description" content="اتفرّج على المنتجات والأسعار، واطلب من المحل مباشرة.">
 <meta property="og:image" content="https://hamdy123234-alt.github.io/balkona-site/img/product-page.jpg">
+<meta name="theme-color" content="#F4511E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --primary:#F4511E; --ink:#1A1A1A; --muted:#6B6B6B; --peach:#FFF1EA; }
+  :root { --primary:#F4511E; --deep:#C93C12; --ink:#2C2C2A; --muted:#857C72; --peach:#FFEDE3; --bg:#FBF6F0; --line:#EFE6DC; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:Cairo,system-ui,sans-serif; background:#FFFAF7; color:var(--ink);
-         min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
-  .card { max-width:420px; width:100%; background:#fff; border-radius:28px; padding:32px 24px;
-          box-shadow:0 10px 40px rgba(244,81,30,.12); text-align:center; }
-  .logo { width:84px; height:84px; display:block; margin:0 auto 16px; }
-  h1 { font-size:24px; margin:0 0 8px; }
-  p { color:var(--muted); line-height:1.8; margin:0 0 24px; }
-  a.btn { display:block; padding:16px; border-radius:18px; font-weight:800; font-size:17px; text-decoration:none; margin-bottom:12px; }
+  body { margin:0; font-family:Cairo,system-ui,sans-serif; background:var(--bg); color:var(--ink); padding-bottom:150px; }
+  img { display:block; }
+  .top { background:var(--primary); color:#fff; padding:20px 16px 28px; border-radius:0 0 28px 28px; }
+  .brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:15px; opacity:.95; text-decoration:none; color:#fff; }
+  .brand img { width:28px; height:28px; }
+  .shop { display:flex; align-items:center; gap:14px; margin-top:18px; }
+  .logo { width:72px; height:72px; border-radius:50%; background:#fff center/cover no-repeat; border:3px solid #fff; flex:none;
+          display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:800; color:var(--primary); }
+  h1 { font-size:22px; margin:0; line-height:1.4; }
+  .meta { font-size:14px; opacity:.92; margin-top:2px; }
+  .about { font-size:14px; line-height:1.8; margin:14px 0 0; opacity:.95; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 16px; }
+  .hint { background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px 16px; margin:18px 0 6px; font-size:14px; line-height:1.8; }
+  .hint b { color:var(--deep); }
+  h2 { font-size:18px; margin:22px 0 12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+  .card { background:#fff; border-radius:18px; overflow:hidden; border:1px solid var(--line); text-decoration:none; color:inherit; display:block; }
+  .ph { aspect-ratio:1/1; background:var(--peach) center/cover no-repeat; position:relative; }
+  .badge { position:absolute; top:8px; right:8px; background:var(--primary); color:#fff; font-weight:800; font-size:12px; padding:2px 8px; border-radius:10px; }
+  .out { position:absolute; inset:auto 0 0 0; background:rgba(44,44,42,.75); color:#fff; font-size:12px; text-align:center; padding:4px; }
+  .info { padding:8px 10px 12px; }
+  .name { font-size:14px; line-height:1.5; height:42px; overflow:hidden; }
+  .price { color:var(--deep); font-weight:800; font-size:16px; margin-top:4px; }
+  .old { color:var(--muted); text-decoration:line-through; font-size:12px; font-weight:600; margin-inline-start:4px; }
+  .hero { background:#fff; border-radius:22px; overflow:hidden; border:1px solid var(--line); margin-top:18px; }
+  .hero .ph { aspect-ratio:4/3; }
+  .hero .info { padding:14px 16px 18px; }
+  .hero .name { height:auto; font-size:18px; font-weight:700; }
+  .hero .price { font-size:24px; }
+  .bar { position:fixed; inset:auto 0 0 0; background:#fff; border-top:1px solid var(--line); padding:12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow:0 -6px 24px rgba(0,0,0,.06); }
+  .bar .wrap { padding:0; display:flex; flex-direction:column; gap:8px; }
+  a.btn { display:block; text-align:center; padding:14px; border-radius:16px; font-weight:800; font-size:16px; text-decoration:none; }
   .primary { background:var(--primary); color:#fff; }
-  .ghost { background:var(--peach); color:#B23A12; }
-  small { color:var(--muted); display:block; margin-top:12px; line-height:1.7; }
+  .ghost { background:var(--peach); color:var(--deep); }
+  .note { text-align:center; color:var(--muted); padding:60px 16px; line-height:1.9; }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin:28px 0 0; line-height:1.8; }
 </style>
 </head>
 <body>
-<main class="card">
-  <img class="logo" src="img/logo.svg" alt="بلكونة">
-  <h1 id="title">المنتج ده على بلكونة</h1>
-  <p id="lead">افتحه في التطبيق عشان تشوف الصور والمقاسات وتطلبه من المحل مباشرة.</p>
-  <a class="btn primary" id="open" href="#">افتح في بلكونة</a>
-  <a class="btn ghost" href="https://github.com/hamdy123234-alt/balkona-site/releases/latest/download/balkona.apk">حمّل بلكونة (أندرويد)</a>
-  <small>بلكونة: محلات طنطا على موبايلك. اطلب، أو كلّم المحل شات أو واتساب.</small>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo.svg" alt="">بلكونة</a>
+    <div class="shop" id="shop" hidden>
+      <div class="logo" id="logo"></div>
+      <div>
+        <h1 id="name"></h1>
+        <div class="meta" id="meta"></div>
+      </div>
+    </div>
+    <p class="about" id="about" hidden></p>
+  </div>
+</header>
+<main class="wrap">
+  <div id="product"></div>
+  <div class="hint" id="hint" hidden>
+    عشان تطلب أو تكلّم المحل، <b>حمّل بلكونة</b>. بعد التثبيت ارجع للصفحة دي ودوس <b>«افتح المحل في بلكونة»</b> هيفتحلك المحل على طول.
+  </div>
+  <h2 id="listTitle" hidden></h2>
+  <div class="grid" id="grid"></div>
+  <div class="note" id="note">بنحمّل المحل…</div>
+  <footer>بلكونة: محلات جنبك على موبايلك · التطبيق حالياً لموبايلات أندرويد</footer>
 </main>
+<nav class="bar">
+  <div class="wrap">
+    <a class="btn primary" id="open" href="#">افتح المحل في بلكونة</a>
+    <a class="btn ghost" id="apk" href="#">حمّل بلكونة (أندرويد)</a>
+  </div>
+</nav>
 <script>
-  // ?product=<id> or ?store=<id> → balkona://open/product/<id> (the app's own route).
+(function () {
+  var SUPABASE_URL = 'https://zferexfpuudndatyowgd.supabase.co';
+  var KEY = 'sb_publishable_sV-4GNUPy5n5Qu0k8fFbjg_uzOUN2Cx';
+  var APK = 'https://github.com/hamdy123234-alt/balkona-site/releases/latest/download/balkona.apk';
+  var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
-  var id = q.get('product') || q.get('store');
-  var kind = q.get('product') ? 'product' : (q.get('store') ? 'store' : null);
-  var ok = id && /^[0-9a-f-]{36}$/i.test(id);
-  if (kind === 'store') {
-    document.getElementById('title').textContent = 'المحل ده على بلكونة';
-    document.getElementById('lead').textContent = 'افتحه في التطبيق عشان تشوف منتجاته ومكانه ومواعيده.';
-  }
-  var apk = 'https://github.com/hamdy123234-alt/balkona-site/releases/latest/download/balkona.apk';
-  var open = document.getElementById('open');
-  if (ok) {
+  var uuid = /^[0-9a-f-]{36}$/i;
+  var productId = uuid.test(q.get('product') || '') ? q.get('product') : null;
+  var storeId = uuid.test(q.get('store') || '') ? q.get('store') : null;
+  var android = /android/i.test(navigator.userAgent);
+
+  // Opens the app on its own page; without the app, Android falls back to the APK.
+  function appLink(kind, id) {
     var path = 'open/' + kind + '/' + id;
-    open.href = /android/i.test(navigator.userAgent)
-      ? 'intent://' + path + '#Intent;scheme=balkona;package=com.balkona.app;S.browser_fallback_url=' + encodeURIComponent(apk) + ';end'
+    return android
+      ? 'intent://' + path + '#Intent;scheme=balkona;package=com.balkona.app;S.browser_fallback_url=' + encodeURIComponent(APK) + ';end'
       : 'balkona://' + path;
-  } else {
-    open.href = apk;
   }
+  $('apk').href = APK;
+  $('open').href = APK;
+
+  function get(path) {
+    return fetch(SUPABASE_URL + '/rest/v1/' + path, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function egp(n) { return Number(n).toLocaleString('en-US') + ' جنيه'; }
+  function onSale(p) {
+    return p.old_price && p.old_price > p.price && (!p.sale_ends_at || new Date(p.sale_ends_at) > new Date());
+  }
+  function photo(p) {
+    var imgs = (p.product_images || []).slice().sort(function (a, b) { return a.position - b.position; });
+    return imgs.length ? imgs[0].url : null;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function bg(e, url) { if (url && /^(https:\/\/|assets\/)/.test(url)) e.style.backgroundImage = 'url("' + url.replace(/"/g, '%22') + '")'; }
+  function priceLine(p, box) {
+    var price = el('div', 'price', egp(p.price));
+    if (onSale(p)) price.appendChild(el('span', 'old', egp(p.old_price)));
+    box.appendChild(price);
+  }
+  function card(p) {
+    var a = el('a', 'card');
+    a.href = appLink('product', p.id);
+    var ph = el('div', 'ph');
+    bg(ph, photo(p));
+    if (onSale(p)) ph.appendChild(el('span', 'badge', '-' + Math.round((1 - p.price / p.old_price) * 100) + '%'));
+    if (p.in_stock === false) ph.appendChild(el('span', 'out', 'خلصان دلوقتي'));
+    a.appendChild(ph);
+    var info = el('div', 'info');
+    info.appendChild(el('div', 'name', p.name));
+    priceLine(p, info);
+    a.appendChild(info);
+    return a;
+  }
+  function showStore(s) {
+    $('shop').hidden = false;
+    $('name').textContent = s.name;
+    document.title = s.name + ' على بلكونة';
+    var where = [s.category_label, s.area, s.city].filter(Boolean).join(' · ');
+    var stars = s.review_count > 0 ? ' · ⭐ ' + Number(s.rating).toFixed(1) : '';
+    $('meta').textContent = where + stars;
+    if (s.logo_url) bg($('logo'), s.logo_url); else $('logo').textContent = (s.name || 'ب').trim().charAt(0);
+    if (s.about) { $('about').hidden = false; $('about').textContent = s.about; }
+    $('hint').hidden = false;
+    $('open').href = appLink('store', s.id);
+  }
+  function fail(text) { $('note').textContent = text; $('note').hidden = false; }
+
+  var PRODUCT = 'id,name,price,old_price,sale_ends_at,in_stock,store_id,product_images(url,position)';
+  var STORE = 'id,name,category_label,city,area,about,logo_url,rating,review_count';
+
+  function loadStore(id, skip) {
+    return get('stores?select=' + STORE + '&id=eq.' + id + '&status=eq.active').then(function (rows) {
+      if (!rows.length) return fail('المحل ده مش متاح دلوقتي. حمّل بلكونة وشوف محلات تانية جنبك.');
+      showStore(rows[0]);
+      return get('products?select=' + PRODUCT + '&store_id=eq.' + id + '&status=eq.active&order=in_stock.desc,created_at.desc&limit=80')
+        .then(function (list) {
+          list = list.filter(function (p) { return p.id !== skip; });
+          $('note').hidden = true;
+          if (!list.length) return fail(skip ? '' : 'المحل لسه بيرفع منتجاته. حمّل بلكونة وتابعه عشان يوصلك جديده.');
+          $('listTitle').hidden = false;
+          $('listTitle').textContent = skip ? 'منتجات تانية من المحل' : 'منتجات المحل (' + list.length + ')';
+          list.forEach(function (p) { $('grid').appendChild(card(p)); });
+        });
+    });
+  }
+
+  var job;
+  if (productId) {
+    job = get('products?select=' + PRODUCT + '&id=eq.' + productId + '&status=eq.active').then(function (rows) {
+      if (!rows.length) return fail('المنتج ده مش متاح دلوقتي.');
+      var p = rows[0];
+      var hero = el('div', 'hero');
+      var ph = el('div', 'ph');
+      bg(ph, photo(p));
+      if (onSale(p)) ph.appendChild(el('span', 'badge', '-' + Math.round((1 - p.price / p.old_price) * 100) + '%'));
+      hero.appendChild(ph);
+      var info = el('div', 'info');
+      info.appendChild(el('div', 'name', p.name));
+      priceLine(p, info);
+      hero.appendChild(info);
+      $('product').appendChild(hero);
+      return loadStore(p.store_id, p.id).then(function () {
+        $('open').textContent = 'افتح المنتج في بلكونة';
+        $('hint').querySelectorAll('b')[1].textContent = '«افتح المنتج في بلكونة»';
+        $('open').href = appLink('product', p.id);
+      });
+    });
+  } else if (storeId) {
+    job = loadStore(storeId, null);
+  } else {
+    fail('حمّل بلكونة وشوف المحلات اللي جنبك ومنتجاتها.');
+  }
+  if (job) job.catch(function () { fail('مقدرناش نحمّل المحل. اتأكد من النت وجرّب تاني.'); });
+})();
 </script>
 </body>
 </html>
